@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties | Urban Ranches</title>
+  <meta name="description" content="Browse our collection of premium ranch estates, luxury villas, and countryside properties.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <span class="logo-text">Urban <span>Ranches</span></span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="properties.html" class="active">Properties</a></li>
+        <li><a href="bookmarks.html">Bookmarks</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="bookmarks.html" class="bookmarks-count">
+          <i class="far fa-bookmark" style="font-size: 1.2rem;"></i>
+          <span class="count" style="display: none;">0</span>
+        </a>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Our Properties</h1>
+      <p>Discover your dream property from our curated collection</p>
+    </div>
+  </header>
+
+  <!-- Search & Filter Bar -->
+  <section class="search-filter-bar">
+    <div class="container">
+      <form class="search-filter-form" id="filter-form">
+        <div class="search-input">
+          <i class="fas fa-search"></i>
+          <input type="text" id="search-input" placeholder="Search by property name or location...">
+        </div>
+        
+        <div class="filter-select">
+          <select id="filter-type">
+            <option value="all">All Types</option>
+            <option value="Villa">Luxury Villa</option>
+            <option value="Ranch">Ranch Estate</option>
+            <option value="Farmhouse">Farmhouse</option>
+            <option value="Plot">Land Plot</option>
+            <option value="Apartment">Apartment</option>
+          </select>
+        </div>
+        
+        <div class="filter-select">
+          <select id="filter-location">
+            <option value="all">All Locations</option>
+            <option value="Delhi NCR">Delhi NCR</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Pune">Pune</option>
+            <option value="Jaipur">Jaipur</option>
+          </select>
+        </div>
+        
+        <div class="filter-select">
+          <select id="filter-price">
+            <option value="all">Any Price</option>
+            <option value="0-5000000">Under ₹50 Lakh</option>
+            <option value="5000000-10000000">₹50 Lakh - ₹1 Crore</option>
+            <option value="10000000-50000000">₹1 - ₹5 Crore</option>
+            <option value="50000000-100000000">₹5 - ₹10 Crore</option>
+            <option value="100000000+">Above ₹10 Crore</option>
+          </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-filter"></i> Filter
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Properties Grid Section -->
+  <section class="section">
+    <div class="container">
+      <div class="properties-grid" id="properties-grid">
+        <!-- Properties will be loaded dynamically -->
+        <div class="spinner" style="margin: 40px auto; grid-column: 1/-1;"></div>
+      </div>
+      
+      <!-- Pagination (hidden by default, shown when needed) -->
+      <div class="pagination" id="pagination" style="display: none; justify-content: center; gap: 8px; margin-top: 40px;">
+        <button class="btn btn-small btn-outline" disabled><i class="fas fa-chevron-left"></i></button>
+        <button class="btn btn-small btn-primary">1</button>
+        <button class="btn btn-small btn-outline">2</button>
+        <button class="btn btn-small btn-outline">3</button>
+        <button class="btn btn-small btn-outline"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-home"></i>
+            </div>
+            <span class="logo-text">Urban <span>Ranches</span></span>
+          </a>
+          <p>Your trusted partner in finding premium ranch estates and countryside properties.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="bookmarks.html">Bookmarks</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Property Types</h4>
+          <ul>
+            <li><a href="properties.html?type=villa">Luxury Villas</a></li>
+            <li><a href="properties.html?type=ranch">Ranch Estates</a></li>
+            <li><a href="properties.html?type=farmhouse">Farmhouses</a></li>
+            <li><a href="properties.html?type=plot">Land Plots</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h4>Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span><a href="tel:+919876543210" style="color: inherit;">+91 98765 43210</a></span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>info@urbanranches.com</span>
+          </div>
+          <a href="https://wa.me/919876543210" target="_blank" class="btn btn-gold" style="width: 100%;">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Urban Ranches. All rights reserved.</p>
+        <p><a href="admin/login.html" style="opacity: 0.6;">Admin Login</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+  
+  <!-- Custom Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

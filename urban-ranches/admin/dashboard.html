@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Urban Ranches</title>
+  <meta name="description" content="Admin dashboard for Urban Ranches.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <span class="logo-text">Urban <span>Ranches</span></span>
+      </a>
+      
+      <nav class="admin-nav">
+        <a href="dashboard.html" class="admin-nav-item active">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="add-property.html" class="admin-nav-item">
+          <i class="fas fa-plus-circle"></i>
+          <span>Add Property</span>
+        </a>
+        <a href="manage.html" class="admin-nav-item">
+          <i class="fas fa-list"></i>
+          <span>Manage Properties</span>
+        </a>
+      </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button id="menu-toggle" class="btn btn-small btn-outline" style="display: none;">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="admin-user">
+          <span id="admin-email">admin@urbanranches.com</span>
+          <button id="logout-btn" class="btn btn-small btn-outline">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </header>
+      
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon properties">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-properties">0</h3>
+            <p>Total Properties</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon likes">
+            <i class="fas fa-heart"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-likes">0</h3>
+            <p>Total Likes</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon enquiries">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-enquiries">0</h3>
+            <p>Total Enquiries</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon appointments">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-appointments">0</h3>
+            <p>Appointments</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon subscribers">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-subscribers">0</h3>
+            <p>Subscribers</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Quick Actions</h3>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="add-property.html" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Property
+          </a>
+          <a href="manage.html" class="btn btn-secondary">
+            <i class="fas fa-edit"></i> Manage Properties
+          </a>
+        </div>
+      </div>
+      
+      <!-- Recent Enquiries -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Recent Enquiries</h3>
+          <a href="#" class="btn btn-small btn-outline">View All</a>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Property</th>
+                <th>Message</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="recent-enquiries">
+              <tr>
+                <td colspan="4" style="text-align: center; color: var(--medium-gray);">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- Recent Appointments -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Recent Appointments</h3>
+          <a href="#" class="btn btn-small btn-outline">View All</a>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Property</th>
+                <th>Date & Time</th>
+                <th>Requested On</th>
+              </tr>
+            </thead>
+            <tbody id="recent-appointments">
+              <tr>
+                <td colspan="4" style="text-align: center; color: var(--medium-gray);">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+  
+  <!-- Custom Scripts -->
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
